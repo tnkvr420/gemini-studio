@@ -1,0 +1,10 @@
+{
+  "name": "Gemini Studio",
+  "description": "A powerful suite of AI tools using Gemini. Features include image generation and editing with character consistency, high-thinking video analysis, and smart web search.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "clipboard-read",
+    "clipboard-write"
+  ]
+}
