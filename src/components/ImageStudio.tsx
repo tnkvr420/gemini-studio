@@ -26,6 +26,7 @@ export function ImageStudio() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [resultImage, setResultImage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const promptRef = useRef<HTMLTextAreaElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, setter: (val: any) => void) => {
     const file = e.target.files?.[0];
@@ -168,6 +169,7 @@ export function ImageStudio() {
               </div>
             </div>
             <textarea
+              ref={promptRef}
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder={isCinematicMode ? "Describe the new cinematic background (e.g., cyberpunk city street at night)..." : "Describe what you want to generate or how to edit the image..."}
@@ -280,13 +282,27 @@ export function ImageStudio() {
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-medium">Result</h2>
             {resultImage && (
-              <button
-                onClick={handleDownload}
-                className="flex items-center gap-2 px-3 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white text-sm font-medium rounded-lg transition-colors"
-              >
-                <DownloadIcon className="w-4 h-4" />
-                Export JPEG
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => {
+                    const mimeType = resultImage.match(/data:(.*?);/)?.[1] || 'image/jpeg';
+                    setMainImage({ data: resultImage, mimeType });
+                    setPrompt('');
+                    promptRef.current?.focus();
+                  }}
+                  className="flex items-center gap-2 px-3 py-1.5 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 text-sm font-medium rounded-lg transition-colors"
+                >
+                  <Wand2Icon className="w-4 h-4" />
+                  Prompt Change
+                </button>
+                <button
+                  onClick={handleDownload}
+                  className="flex items-center gap-2 px-3 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-white text-sm font-medium rounded-lg transition-colors"
+                >
+                  <DownloadIcon className="w-4 h-4" />
+                  Export JPEG
+                </button>
+              </div>
             )}
           </div>
           <div className="flex-1 rounded-lg border border-neutral-800 bg-neutral-950 flex items-center justify-center overflow-hidden relative">
