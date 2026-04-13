@@ -2,7 +2,7 @@ import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 // Initialize the Gemini API client
 // Note: API key is injected via Vite's define plugin
-export const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY as string });
+export const ai = new GoogleGenAI({ apiKey: (process.env.GEMINI_API_KEY as string) || "" });
 
 export interface ImageEditParams {
   mainImage?: { data: string; mimeType: string } | null;
